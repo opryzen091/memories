@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you for all the memories</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px; font-family: Georgia, "Times New Roman", serif;
+    color: #332b30;
+    background: radial-gradient(circle at 15% 15%, #fff8f4 0, transparent 35%),
+                linear-gradient(135deg, #f4e8e7, #e8e1ee 55%, #f8eee7);
+  }
+  main {
+    width: min(100%, 560px); padding: clamp(32px, 7vw, 58px);
+    text-align: center; border: 1px solid rgba(255,255,255,.8);
+    border-radius: 28px; background: rgba(255,255,255,.68);
+    box-shadow: 0 24px 70px rgba(70, 48, 65, .12);
+    backdrop-filter: blur(10px);
+  }
+  .small { font: 11px/1.5 Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #8b7480; }
+  h1 { margin: 22px 0 14px; font-size: clamp(32px, 7vw, 48px); font-weight: 400; line-height: 1.15; }
+  .heart { color: #b66b7b; }
+  p { font: 16px/1.7 Arial, sans-serif; color: #6c5c65; }
+  button, .link {
+    display: inline-block; margin-top: 22px; padding: 14px 22px;
+    border: 0; border-radius: 999px; background: #6d5666; color: white;
+    font: 14px Arial, sans-serif; text-decoration: none; cursor: pointer;
+    transition: transform .2s ease, background .2s ease;
+  }
+  button:hover, .link:hover { transform: translateY(-2px); background: #594453; }
+  .screen { transition: opacity .45s ease, transform .45s ease; }
+  .screen.leaving { opacity: 0; transform: translateY(-12px); pointer-events: none; }
+  #second { display: none; opacity: 0; transform: translateY(18px); }
+  #second.entering { display: block; }
+  #second.visible { opacity: 1; transform: translateY(0); }
+  .rule { width: 48px; height: 1px; margin: 26px auto; background: #cbb9c2; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="small">A little note</div>
+  <section id="first" class="screen">
+    <h1>Thank you for all the memories <span class="heart">❤️</span></h1>
+    <p>Some moments are worth keeping. This is a little collection of ours.</p>
+    <button type="button" id="continue">A little something for you</button>
+  </section>
+  <section id="second" aria-live="polite">
+    <h1>For the memories</h1>
+    <div class="rule"></div>
+    <p>Thank you for the moments, the laughter, and everything we got to share. I hope these memories bring a smile whenever you look back at them.</p>
+    <a class="link" href="https://drive.google.com/drive/folders/1rn52bgfTO0E-c6-JFLzchRBMnBbn2eeR?usp=sharing" target="_blank" rel="noopener noreferrer">Open our memories</a>
+  </section>
+</main>
+<script>
+document.getElementById('continue').addEventListener('click', function () {
+  const first = document.getElementById('first');
+  const second = document.getElementById('second');
+  first.classList.add('leaving');
+
+  window.setTimeout(function () {
+    first.style.display = 'none';
+    second.classList.add('entering');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        second.classList.add('visible');
+      });
+    });
+  }, 450);
+});
+</script>
+</body>
+</html>
